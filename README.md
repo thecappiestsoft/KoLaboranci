@@ -1,5 +1,7 @@
 # KoLaboranci – wersja deweloperska
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [KoLaboranci na CappySoft.pl](https://cappysoft.pl/2026/11/05/kolaboranci/)
+
 Chemiczna gra karciana (2k6) dla szkół. © 2026 CappySoft.pl
 
 Gra to czysty HTML + CSS + JavaScript, **bez frameworków i bez instalowania czegokolwiek**.
