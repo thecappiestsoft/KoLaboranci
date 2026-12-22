@@ -6,8 +6,9 @@ function progressHTML(p){const g=groupsOf(p);return `<div class="progress">${GOR
 function leaderChip(p){return `<span class="leaderchip" title="${esc(tr(p.leader.text))}"><span class="medal" style="${gv(p.leader.g)}">${p.leader.ini}</span>${esc(p.leader.name)}</span>`}
 function render(){
   if(!G)return;
-  const me=human(),myTurn=cur()===me&&!G.busy&&!G.over&&G.handVisible;
-  $('#opps').innerHTML=G.players.filter(p=>p!==me).map(p=>`<div class="panel opp ${cur()===p&&!G.over?'active':''}">
+  const shared=Room.on(); // wspólny ekran: widać wszystkie laboratoria, a żadnej ręki
+  const me=shared?cur():human(),myTurn=!shared&&cur()===me&&!G.busy&&!G.over&&G.handVisible;
+  $('#opps').innerHTML=G.players.filter(p=>shared||p!==me).map(p=>`<div class="panel opp ${cur()===p&&!G.over?'active':''}">
     <div class="prow"><span class="pname">${esc(p.name)}</span><span class="label">${t(p.isHuman?'human':'computer')}</span>${leaderChip(p)}</div>
     <div class="prow" style="justify-content:space-between;margin-top:6px">${progressHTML(p)}<span class="handcount" title="${t('cardsInHandTitle')}">${'<i class="cardback"></i>'.repeat(Math.min(p.hand.length,9))}<span class="label">&nbsp;${p.hand.length}</span></span></div>
     <div class="minis">${p.lab.length?p.lab.map(miniHTML).join(''):`<span class="empty">${t('emptyLab')}</span>`}</div>
@@ -19,8 +20,9 @@ function render(){
     <div class="reqs">${r.req.map(([g,n])=>`<span class="req ${reqGroupOk(me,g)?'ok':''}" style="${g==='any'?'--g:var(--muted)':gv(g)}">${n}× ${g==='any'?t('any'):tr(GROUPS[g].short)}</span>`).join('')}</div>
     <div class="thr"><span class="w">${t('successThr',{n:r.win})}</span><span class="l">${t('failThr',{n:r.fail,pen:tr(PENTEXT[r.pen])})}</span></div>
     <div class="reward">${t('reward')}: <b>${esc(tr(r.rtext))}</b></div>
-    <button class="btn ${met&&myTurn&&G.ap>=2?'primary':''} sm" data-react="${r.uid}" ${met&&myTurn&&G.ap>=2?'':'disabled'}>${t(met?'doReaction':'missingEls')}</button>
+    ${shared?'':`<button class="btn ${met&&myTurn&&G.ap>=2?'primary':''} sm" data-react="${r.uid}" ${met&&myTurn&&G.ap>=2?'':'disabled'}>${t(met?'doReaction':'missingEls')}</button>`}
   </div></div>`}).join('')||`<p class="empty">${t('allReactionsDone')}</p>`;
+  if(shared){Room.panel();Room.publish();return}
   const apDots=[0,1,2].map(i=>`<i class="${i<G.ap&&cur()===me?'on':''}"></i>`).join('');
   const status=G.over?t('gameOver'):cur()===me?(G.busy?t('playing'):G.ap>0?(G.multi?t('yourTurnNamed',{name:esc(me.name)}):t('yourTurn')):t('noActions')):t('waitTurn',{name:esc(cur().name)});
   $('#me').className='panel me'+(cur()===me&&!G.over?' active':'');

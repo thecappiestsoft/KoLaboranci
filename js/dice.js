@@ -9,12 +9,13 @@ async function rollDice(){
   const d1=$('#d1'),d2=$('#d2');
   d1.classList.remove('roll');d2.classList.remove('roll');void d1.offsetWidth;d1.classList.add('roll');d2.classList.add('roll');
   for(let i=0;i<4;i++){d1.innerHTML=dieHTML(1+rnd(6));d2.innerHTML=dieHTML(1+rnd(6));await sleep(80)}
-  d1.innerHTML=dieHTML(a);d2.innerHTML=dieHTML(b);
+  d1.innerHTML=dieHTML(a);d2.innerHTML=dieHTML(b);G.dice=[a,b];
   return [a,b];
 }
 function showRoll(label,total,thr,detail){
   const ok=total>=thr;
   $('#rollinfo').innerHTML=`<div class="tot">${total}</div><div>${label}: ${t('need')} ${thr}+ <span class="res ${ok?'ok':'no'}">${t(ok?'rollOk':'rollFail')}</span></div><div class="label">${detail}</div>`;
+  Room.publish();
 }
 
 // roll with modifiers; thr = main threshold; extra thresholds for "could matter"

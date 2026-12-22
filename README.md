@@ -17,6 +17,22 @@ Wygodniej (z automatycznym odświeżaniem w edytorze, np. VS Code → rozszerzen
 python3 -m http.server 8000      # potem http://localhost:8000
 ```
 
+## Własne telefony
+
+W oknie **Nowa gra** wybierz **Urządzenia → Własne telefony**, otwórz pokój i pokaż kod QR.
+
+- Na wspólnym ekranie zostaje stół: laboratoria, reakcje, kości i dziennik. Karty z ręki i wszystkie decyzje są na telefonach, więc nikt nie przekazuje urządzenia i nie odwraca wzroku.
+- Pytania w cudzej turze (recenzja, karty Warunków, odrzucanie) trafiają od razu na telefon właściwej osoby.
+- Jednym laboratorium może grać kilka osób, liczy się pierwsza odpowiedź. Wolne miejsca może zająć komputer.
+- Gdy ktoś straci połączenie, osoba prowadząca może zdecydować za tę osobę albo zakończyć jej turę.
+- Telefon nie dostaje cudzych kart ani kolejności talii. Bez kont i nazwisk, z losowymi pseudonimami.
+- Po odświeżeniu strony gra i telefony wracają do pokoju. Po zamknięciu pokoju można dokończyć grę przy jednym urządzeniu.
+- Pokój potrzebuje internetu. Gra przy jednym urządzeniu działa bez niego i niczego nie wysyła.
+
+## Testy
+
+`python3 tools/build.py`, a potem `node tools/room-test.js` (Chrome lub Edge, bez internetu). Części osobno: `solo`, `gra`, `sprawdzian`, `powrot`.
+
 ## Struktura
 
 ```
@@ -43,9 +59,12 @@ kolaboranci-dev/
 │   ├── turns.js          przebieg tury, AI komputerowych graczy, sprawdzanie zwycięstwa
 │   ├── input.js          obsługa kliknięć gracza
 │   ├── render.js         rysowanie stołu
+│   ├── kapi-room.js      połączenie telefonów (kopia modułu KapiRoom, nie zmieniać tutaj)
+│   ├── room.js           gra na własnych telefonach: kieruje pytania z ask() do właściwej osoby
 │   └── setup.js          ekran nowej gry, zasady, start (ładowany jako ostatni)
 └── tools/
-    └── build.py          skleja wszystko w jeden plik dist/kolaboranci.html
+    ├── build.py          skleja wszystko w jeden plik dist/kolaboranci.html
+    └── room-test.js      testy gry i pokoju w przeglądarce
 ```
 
 ### Kolejność skryptów ma znaczenie
@@ -89,5 +108,5 @@ Nie edytuj go ręcznie – zmiany rób w `css/` i `js/`, a potem zbuduj ponownie
 
 ## Pamięć w przeglądarce
 
-Zapisywane są tylko dwie preferencje: `kolaboranci.lang` i `kolaboranci.theme` (localStorage).
-Gra nie zbiera ani nie wysyła żadnych danych osobowych – imiona graczy istnieją tylko w pamięci karty przeglądarki.
+Zapisywane są dwie preferencje: `kolaboranci.lang` i `kolaboranci.theme` (localStorage), a w grze na telefonach także dane pokoju, potrzebne do powrotu po odświeżeniu.
+Gra nie zbiera danych osobowych. Imiona wpisane przy jednym urządzeniu nigdzie nie wychodzą, a w grze na telefonach widzą je tylko osoby w pokoju.

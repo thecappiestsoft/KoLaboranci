@@ -170,3 +170,19 @@ footer.site{margin-top:24px;padding-top:12px;border-top:1px solid var(--line);te
 .seg.themeseg{margin:0}
 .seg.themeseg button{width:40px;height:34px;padding:0;display:inline-grid;place-items:center;color:var(--ink)}
 .seg.themeseg button.sel{color:var(--accent-ink)}
+
+/* gra na własnych telefonach */
+.room-dlg{width:min(760px,calc(100vw - 20px));max-height:calc(100dvh - 20px);margin:auto;overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:18px}
+.room-dlg::backdrop{background:rgba(5,15,14,.55)}
+.room-dlg h3{font-family:var(--f-display);font-size:22px;margin:0}
+.room-dlg .seat-head{margin-bottom:12px}
+.room-dlg summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline}
+.kr{--kr-bg:var(--surface);--kr-fg:var(--ink);--kr-accent:var(--ink);--kr-accent-fg:var(--surface);--kr-muted:var(--muted);--kr-error:var(--bad);--kr-line:var(--line);--kr-radius:8px;--kr-font:400 1rem/1.5 var(--f-body)}
+#roomSeats{display:inline-flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.roomseat i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#roomWait h2{font-family:var(--f-display);margin:0 0 8px}
+.layout[hidden]{display:none}
+.is-busy .me button,.is-busy .reactions button{opacity:.6;pointer-events:none}
+.is-guest main{display:flex;flex-direction:column}
+.is-guest .me{order:-1}
+@media (max-width:900px){.is-guest .btn{min-height:44px}.is-guest .brand,.is-guest .langseg{display:none}}

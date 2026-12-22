@@ -32,7 +32,8 @@ function newGame(){
   nameDefaults(players);
   const rdeck=shuffle(REACTIONS.map(r=>({uid:++UID,name:r[0],req:r[1],win:r[2],fail:r[3],pen:r[4],reward:r[5],rtext:r[6],q:r[7],ok:r[8],wrong:r[9],g:r[10],art:r[11]})));
   const humans=players.filter(x=>x.isHuman);
-  G={players,viewer:players.indexOf(humans[0]),multi:humans.length>1,handVisible:humans.length<2,deck:buildDeck(),discard:[],rdeck,center:rdeck.splice(0,3),cur:0,ap:3,turn:0,busy:false,over:false,needG:SETTINGS.short?4:6,needR:SETTINGS.short?2:3,freeEq:false,logs:[]};
+  G={players,viewer:players.indexOf(humans[0]),multi:humans.length>1,handVisible:humans.length<2,deck:buildDeck(),discard:[],rdeck,center:rdeck.splice(0,3),cur:0,ap:3,turn:0,busy:false,over:false,needG:SETTINGS.short?4:6,needR:SETTINGS.short?2:3,freeEq:false,logs:[],gid:Date.now()};
+  Room.begin();
   players.forEach(p=>draw(p,5,true));
   $('#log').innerHTML='';
   log(t('logNewGame',{v:t(SETTINGS.short?'variantShort':'variantFull')}),'t');
@@ -58,13 +59,15 @@ function draw(p,n,silent){
   return got;
 }
 function discardCard(c){G.discard.push(c)}
-function log(html,cls){const el=document.createElement('p');if(cls)el.className=cls;el.innerHTML=html;const L=$('#log');L.appendChild(el);L.scrollTop=L.scrollHeight}
+function log(html,cls){const el=document.createElement('p');if(cls)el.className=cls;el.innerHTML=html;const L=$('#log');L.appendChild(el);L.scrollTop=L.scrollHeight;Room.publish()}
 function burst(text,bad){const b=document.createElement('div');b.className='burst'+(bad?' no':'');b.textContent=text;document.body.appendChild(b);setTimeout(()=>b.remove(),1150)}
 
 // ---------- hot-seat ----------
 async function asPlayer(pl,reason,fn,optional){
   if(!G.multi||(pl===human()&&G.handVisible))return fn();
   const prev=G.viewer,prevVis=G.handVisible;
+  // własne telefony: nikt nie przekazuje urządzenia, pytanie po prostu trafia do właściwej osoby
+  if(Room.on()){G.viewer=pl.idx;const r=await fn();if(Room.on())G.viewer=prev;return r}
   G.handVisible=false;render();
   const opts=[{label:t('hsIamShow',{name:esc(pl.name)}),value:true,primary:true}];
   if(optional)opts.push({label:t('hsNoReact',{name:esc(pl.name)}),value:false});

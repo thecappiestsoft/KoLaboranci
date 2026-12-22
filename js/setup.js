@@ -20,26 +20,29 @@ function openSetup(){
       </div>`).join('')}</div>
       <div class="label">${t('variant')}</div>
       <div class="seg" id="segVar"><button class="${SETTINGS.short?'sel':''}" data-v="1">${t('variantShortBtn')}</button><button class="${!SETTINGS.short?'sel':''}" data-v="0">${t('variantFullBtn')}</button></div>
+      ${Room.setupHTML()}
       ${err?`<p style="color:var(--bad);font-weight:700">${err}</p>`:''}
-      <div class="opts"><button class="btn primary" id="goBtn" ${err?'disabled':''}>${t('startGame')}</button><button class="btn" id="cancelBtn">${t('cancel')}</button></div></div></div>`;
+      <div class="opts"><button class="btn primary" id="goBtn" ${err?'disabled':''}>${t('startGame')}</button><button class="btn" id="cancelBtn">${t('cancel')}</button><button class="btn" data-room="join">${LANG==='en'?'I have a room code':'Mam kod pokoju'}</button></div></div></div>`;
     root.querySelectorAll('[data-seat]').forEach(b=>b.onclick=()=>{const st=SETTINGS.seats[+b.dataset.seat];st.type=b.dataset.t;draw()});
     root.querySelectorAll('[data-name]').forEach(inp=>inp.oninput=()=>{SETTINGS.seats[+inp.dataset.name].name=inp.value});
     root.querySelectorAll('[data-lead]').forEach(sel=>sel.onchange=()=>{SETTINGS.seats[+sel.dataset.lead].leader=sel.value;draw()});
     root.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{SETTINGS.short=b.dataset.v==='1';draw()});
+    Room.bindSetup(root,draw);
     $('#goBtn').onclick=()=>{root.innerHTML='';newGame()};
     $('#cancelBtn').onclick=()=>{root.innerHTML=''};
   };
   draw();
 }
 function openRules(){
-  ask(t('rulesTitle'),`<div class="rules">${t('rulesHtml')}</div>`,[{label:t('letsGo'),value:1,primary:true}]);
+  ask(t('rulesTitle'),`<div class="rules">${t('rulesHtml')}</div>`,[{label:t('letsGo'),value:1,primary:true}],{local:true});
 }
 
 // Start: napisy, przełączniki i pierwsza gra.
 applyStatic();
 $('#d1').innerHTML=dieHTML(3);$('#d2').innerHTML=dieHTML(4);
-$('#newBtn').onclick=()=>{if(G&&G.busy&&!G.over)return;openSetup()};
+$('#newBtn').onclick=()=>{if(G&&G.busy&&!G.over||!Room.restart())return;openSetup()};
 $('#rulesBtn').onclick=openRules;
 document.querySelectorAll('[data-theme-set]').forEach(b=>b.onclick=()=>setTheme(b.dataset.themeSet));
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 newGame();
+Room.boot();

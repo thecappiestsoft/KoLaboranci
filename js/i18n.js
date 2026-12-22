@@ -52,5 +52,5 @@ function setLang(l){
   store.set('lang', l);
   document.documentElement.lang = l;
   applyStatic();
-  if (typeof G !== 'undefined' && G) { nameDefaults(G.players); render(); }
+  if (typeof G !== 'undefined' && G) { nameDefaults(G.players); render(); Room.publish(); }
 }

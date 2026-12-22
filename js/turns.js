@@ -5,7 +5,8 @@
 async function startTurn(){
   if(G.over)return;
   const p=cur();G.ap=3;G.freeEq=false;p.lab.forEach(s=>s.used=false);
-  if(G.multi){G.handVisible=false;render();
+  if(Room.on()){if(p.isHuman)G.viewer=p.idx}
+  else if(G.multi){G.handVisible=false;render();
     if(p.isHuman){await ask(t('turnOf',{name:esc(p.name)}),`<p>${t('passDeviceTurn')}</p>`,[{label:t('iamShowCards',{name:esc(p.name)}),value:1,primary:true}]);G.viewer=p.idx;G.handVisible=true}}
   log(t('turnOf',{name:p.name}),'t');
   if(has(p,'r_salt'))draw(p,1);
@@ -44,7 +45,7 @@ function checkWin(){
       G.over=true;G.busy=false;render();
       const why=r>=G.needR?t('whyReact',{n:r}):t('whyGroups',{n:g});
       log(t('logWins',{name:p.name,why}),'t');
-      G.handVisible=true;setTimeout(()=>ask(p.isHuman&&!G.multi?t('youWin'):t('winner',{name:esc(p.name)}),`<p>${t('logWins',{name:esc(p.name),why})}</p><p>${t('reactionsDone')}: ${G.players.map(x=>`${esc(x.name)} ${x.done.length}`).join(' · ')}</p>`,[{label:t('playAgain'),value:'again',primary:true},{label:t('close'),value:null}]).then(v=>{if(v)openSetup()}),900);
+      G.handVisible=true;setTimeout(()=>ask(p.isHuman&&!G.multi?t('youWin'):t('winner',{name:esc(p.name)}),`<p>${t('logWins',{name:esc(p.name),why})}</p><p>${t('reactionsDone')}: ${G.players.map(x=>`${esc(x.name)} ${x.done.length}`).join(' · ')}</p>`,[{label:t('playAgain'),value:'again',primary:true},{label:t('close'),value:null}],{local:true}).then(v=>{if(v)openSetup()}),900);
       return true;
     }
   }

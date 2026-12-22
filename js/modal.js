@@ -2,7 +2,9 @@
 // Okna dialogowe: pytania, wybór karty, pierwiastka lub gracza.
 
 // ---------- modal ----------
-function ask(title,html,options,{cards=false}={}){
+// Z pokojem pytanie trafia na telefon osoby, której dotyczy; { local:true } zostawia je na tym ekranie.
+function ask(title,html,options,o={}){return Room.on()&&!o.local?Room.put(title,html,options,o):askLocal(title,html,options,o)}
+function askLocal(title,html,options,{cards=false}={}){
   return new Promise(res=>{
     const root=$('#modalRoot');
     root.innerHTML=`<div class="scrim"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt">${title}</h3><div class="mbody">${html||''}</div><div class="opts ${cards?'cards':''}"></div></div></div>`;
