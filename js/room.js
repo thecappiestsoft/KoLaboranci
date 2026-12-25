@@ -3,7 +3,7 @@
 // Grę prowadzi wspólny ekran. Każde pytanie z ask() trafia na telefon osoby, której dotyczy, a wraz z nim tylko jej karty.
 // Bez pokoju gra działa przy jednym urządzeniu i niczego nie wysyła. Połączenie: js/kapi-room.js (kopia modułu, nie zmieniać tutaj).
 const Room=(()=>{
-  const KR=window.KapiRoom,HASH=location.hash,W=(pl,en)=>LANG==='en'?en:pl;
+  const KR=window.CappyRoom,HASH=location.hash,W=(pl,en)=>LANG==='en'?en:pl;
   const COLORS=['#d1495b','#2a7f9e','#c98a00','#5f8f3a'];
   let host=null,guest=null,many=false,opening=false,queued=false,msg='',pend=null,askN=0,redraw=null;
 
@@ -15,7 +15,7 @@ const Room=(()=>{
     return o}
   const problem=()=>KR?KR.support():'unsupported';
   const say=x=>{msg=x||'';const e=$('#roomMsg');if(e)e.textContent=msg};
-  const err=e=>say(KR?KR.errorText(e,LANG):'KapiRoom');
+  const err=e=>say(KR?KR.errorText(e,LANG):'CappyRoom');
   const seatOf=p=>p&&/^t\d$/.test(p.team||'')?+p.team[1]:-1;
   const phones=i=>host?host.people.filter(p=>p.online&&!p.pilot&&seatOf(p)===i).length:0;
   const on=()=>!!(host&&G&&G.room);

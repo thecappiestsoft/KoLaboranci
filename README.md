@@ -59,7 +59,7 @@ kolaboranci-dev/
 │   ├── turns.js          przebieg tury, AI komputerowych graczy, sprawdzanie zwycięstwa
 │   ├── input.js          obsługa kliknięć gracza
 │   ├── render.js         rysowanie stołu
-│   ├── kapi-room.js      połączenie telefonów (kopia modułu KapiRoom, nie zmieniać tutaj)
+│   ├── kapi-room.js      połączenie telefonów (kopia modułu CappyRoom, nie zmieniać tutaj)
 │   ├── room.js           gra na własnych telefonach: kieruje pytania z ask() do właściwej osoby
 │   └── setup.js          ekran nowej gry, zasady, start (ładowany jako ostatni)
 └── tools/
