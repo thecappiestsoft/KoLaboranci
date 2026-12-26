@@ -34,15 +34,15 @@ function render(){
       <button class="btn" id="redrawBtn" ${myTurn&&G.ap>=3?'':'disabled'}>${t('btnRedraw')}</button>
       <button class="btn primary" id="endBtn" ${myTurn?'':'disabled'}>${t('btnEnd')}</button>
     </div>
-    <div class="label" style="margin-bottom:6px">${t('onBench',{group:tr(GROUPS[me.leader.g].name).toLowerCase(),text:esc(tr(me.leader.text))})}</div>
+    <section class="me-lab"><div class="label" style="margin-bottom:6px">${t('onBench',{group:tr(GROUPS[me.leader.g].name).toLowerCase(),text:esc(tr(me.leader.text))})}</div>
     <div class="lab">${me.lab.length?me.lab.map((s,i)=>{const cost=s.equip&&s.equip.id==='pipeta'?0:1;const ok=myTurn&&!s.used&&G.ap>=cost;return cardHTML(s.card,{slot:s,fact:false,foot:`<div class="foot"><button class="btn sm" data-act="${i}" ${ok?'':'disabled'}>${s.used?t('usedThisTurn'):t('activate',{n:cost})}</button></div>`})}).join(''):`<span class="empty">${t('emptyLabHint')}</span>`}</div>
-    <div class="label" style="margin-bottom:6px">${G.multi?t('handOf',{name:esc(me.name)}):t('yourHand')} (${me.hand.length}/7)</div>
+    </section><section class="me-hand"><div class="label" style="margin-bottom:6px">${G.multi?t('handOf',{name:esc(me.name)}):t('yourHand')} (${me.hand.length}/7)</div>
     <div class="hand">${!G.handVisible?`<span class="empty">${t('cardsHidden',{name:esc(me.name),n:me.hand.length})}</span>`:me.hand.map(c=>{let btn='';
       if(c.kind==='el')btn=`<button class="btn sm primary" data-play="${c.uid}" ${myTurn&&G.ap>=1?'':'disabled'}>${t('btnPlay')}</button>`;
       else if(c.kind==='eq'){const free=has(me,'r_h2o2')&&!G.freeEq;btn=`<button class="btn sm" data-play="${c.uid}" ${myTurn&&(G.ap>=1||free)?'':'disabled'}>${t('btnEquip',{n:free?0:1})}</button>`}
       else if(c.kind==='sp')btn=`<button class="btn sm" data-play="${c.uid}" ${myTurn&&G.ap>=1?'':'disabled'}>${t('btnUse')}</button>`;
       else btn=`<span class="label" style="flex:1;text-align:center;padding:5px 0">${t(c.kind==='mod'?'afterRoll':'onRivalPlay')}</span>`;
-      return cardHTML(c,{foot:`<div class="foot">${btn}</div>`})}).join('')||`<span class="empty">${t('noCards')}</span>`}</div>`;
+      return cardHTML(c,{foot:`<div class="foot">${btn}</div>`})}).join('')||`<span class="empty">${t('noCards')}</span>`}</div></section>`;
   $('#drawBtn').onclick=humanDraw;$('#redrawBtn').onclick=humanRedraw;$('#endBtn').onclick=humanEnd;
   document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>humanPlay(+b.dataset.play));
   document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>humanActivate(+b.dataset.act));

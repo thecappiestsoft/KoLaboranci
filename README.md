@@ -26,6 +26,7 @@ W oknie **Nowa gra** wybierz **Urządzenia → Własne telefony**, otwórz pokó
 - Jednym laboratorium może grać kilka osób, liczy się pierwsza odpowiedź. Wolne miejsca może zająć komputer.
 - Gdy ktoś straci połączenie, osoba prowadząca może zdecydować za tę osobę albo zakończyć jej turę.
 - Telefon nie dostaje cudzych kart ani kolejności talii. Bez kont i nazwisk, z losowymi pseudonimami.
+- Na telefonie widać jedną część naraz. Dolny pasek przełącza: Ręka, Laboratorium, Reakcje, Stół.
 - Po odświeżeniu strony gra i telefony wracają do pokoju. Po zamknięciu pokoju można dokończyć grę przy jednym urządzeniu.
 - Pokój potrzebuje internetu. Gra przy jednym urządzeniu działa bez niego i niczego nie wysyła.
 

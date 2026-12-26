@@ -107,7 +107,13 @@ const Room=(()=>{
     G.multi=G.players.filter(p=>p.isHuman).length>1;UID=Math.max(UID,...[G.deck,G.discard,G.center,G.rdeck,...G.players.flatMap(p=>[p.hand,p.lab.flatMap(x=>[x.card,x.equip].filter(Boolean)),p.done])].flat().map(c=>c.uid));logs(s.log)}
 
   /* ---------- telefon ---------- */
-  let shown=0,busy=false,mine=false;
+  let shown=0,busy=false,mine=false,tab='hand';
+  /** Na wąskim ekranie widać jedną część stołu naraz, a przełącza się je na dole. Układ: koniec css/style.css. */
+  function phoneTabs(){let e=$('#phoneTabs');if(!e){e=document.createElement('nav');e.id='phoneTabs';document.body.append(e)}
+    const me=G.players[G.viewer],can=!!document.querySelector('[data-react]:not(:disabled)'),X=[['hand',W('Ręka','Hand'),me.hand.length],['lab',W('Laboratorium','Lab'),me.lab.length],['react',W('Reakcje','Reactions'),can?'!':''],['table',W('Stół','Table'),'']];
+    e.setAttribute('aria-label',W('Części stołu','Parts of the table'));e.innerHTML=X.map(([k,l,n])=>`<button type="button" data-tab="${k}" aria-pressed="${k===tab}">${l}${n===''?'':` <b${n==='!'?` class="new" title="${W('Możesz przeprowadzić reakcję','You can run a reaction')}"`:''}>${n}</b>`}</button>`).join('');
+    e.querySelectorAll('button').forEach(b=>b.onclick=()=>{setTab(b.dataset.tab);scrollTo(0,0)});document.body.dataset.tab=tab}
+  function setTab(k){tab=k;document.body.dataset.tab=k;document.querySelectorAll('#phoneTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===k))}
   function useGuest(r){guest=r;document.body.classList.add('is-guest');$('#modalRoot').innerHTML='';G=null;$('#log').innerHTML='';
     const b=$('#newBtn');b.removeAttribute('data-i18n');b.classList.remove('primary');b.onclick=leave;
     // zwykłe kliknięcia zamieniają się w prośby do wspólnego ekranu
@@ -121,11 +127,13 @@ const Room=(()=>{
     G={phone:true,players:players(s,(p,i)=>({hand:i===d.seat?d.hand.map(dec).filter(Boolean):Array(+p.k||0).fill(0)})),viewer:d.seat,multi:true,handVisible:true,cur:+s.cur,ap:+s.ap,turn:+s.turn,busy:!!s.busy,over:!!s.over,needG:+s.needG,needR:+s.needR,freeEq:!!s.freeEq,center:s.center.map(decR).filter(Boolean),deck:Array(+s.n[0]||0),discard:Array(+s.n[1]||0),rdeck:Array(+s.n[2]||0)};
     if(!G.players[G.viewer])return;render();logs(s.log);$('#rollinfo').innerHTML=clean(s.roll);if(Array.isArray(s.dice))s.dice.forEach((n,i)=>{if(PIPS[n])$('#d'+(i+1)).innerHTML=dieHTML(n)});
     if(G.over&&s.log.length)$('#me .status').innerHTML=clean(s.log[s.log.length-1][1]);
-    const my=G.cur===G.viewer&&!G.over;if(my&&!mine||d.ask&&d.ask.id!==shown)try{navigator.vibrate&&navigator.vibrate(100)}catch(e){}mine=my;question(d.ask)}
+    const my=G.cur===G.viewer&&!G.over;document.body.classList.toggle('my-turn',my);if(my&&!mine)tab='hand';phoneTabs();
+    const last=s.log.length&&!G.over?clean(s.log[s.log.length-1][1]):'';if(last)$('#me .status').insertAdjacentHTML('beforeend',`<span class="last">${last}</span>`);
+    if(my&&!mine||d.ask&&d.ask.id!==shown)try{navigator.vibrate&&navigator.vibrate(100)}catch(e){}mine=my;question(d.ask)}
   function question(a){if(!a){if(shown){shown=0;$('#modalRoot').innerHTML=''}return}if(a.id===shown)return;shown=a.id;
     const o=a.opts.map((x,i)=>{if(x.c||x.s){const sl=x.s&&decS(x.s),c=x.c?dec(x.c):sl.card;if(c)return{label:(sl?`<div style="padding:6px">${x.o===G.viewer?t('yours'):esc(G.players[x.o]?.name||'')}</div>`:'')+cardHTML(c,{noBtn:true,slot:sl||undefined}),value:i,card:true}}return{label:clean(x.l),value:i,primary:!!x.p,disabled:!!x.x,cls:/^[\w -]+$/.test(x.cls||'')?x.cls:undefined}});
     askLocal(clean(a.title),clean(a.html),o,{cards:!!a.cards}).then(i=>post('answer',{id:a.id,i}))}
-  function waiting(over){document.querySelector('.layout').hidden=true;let e=$('#roomWait');if(!e){e=document.createElement('section');e.id='roomWait';e.className='panel';document.querySelector('.layout').before(e)}
+  function waiting(over){$('#phoneTabs')?.remove();document.body.classList.remove('my-turn');document.querySelector('.layout').hidden=true;let e=$('#roomWait');if(!e){e=document.createElement('section');e.id='roomWait';e.className='panel';document.querySelector('.layout').before(e)}
     e.innerHTML=`<h2>${over?(guest.status==='replaced'?esc(KR.errorText('replaced',LANG)):W('Pokój jest zamknięty','The room is closed')):W('Jesteś w pokoju','You are in the room')}</h2>${over?'':`<p>${W('Gra zacznie się, gdy uruchomi ją osoba prowadząca. Na tym telefonie zobaczysz swoje karty. Nie pokazuj ich rywalom.','The game starts when the host is ready. This phone will show your cards. Do not show them to rivals.')}</p>`}`}
   function leave(){try{guest.leave()}catch(e){}history.replaceState(null,'',location.pathname+location.search);location.reload()}
 
