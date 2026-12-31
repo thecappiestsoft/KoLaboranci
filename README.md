@@ -111,3 +111,9 @@ Nie edytuj go ręcznie – zmiany rób w `css/` i `js/`, a potem zbuduj ponownie
 
 Zapisywane są dwie preferencje: `kolaboranci.lang` i `kolaboranci.theme` (localStorage), a w grze na telefonach także dane pokoju, potrzebne do powrotu po odświeżeniu.
 Gra nie zbiera danych osobowych. Imiona wpisane przy jednym urządzeniu nigdzie nie wychodzą, a w grze na telefonach widzą je tylko osoby w pokoju.
+
+## Program na Windows, macOS i Linux
+
+Gotowe wersje, które działają bez internetu i przeglądarki, są w [wydaniach](https://github.com/thecappiestsoft/KoLaboranci/releases/latest). Nie mają płatnego podpisu, więc przy pierwszym uruchomieniu system pokaże ostrzeżenie.
+
+Buduje je GitHub Actions z folderu [`desktop/`](desktop): podnieś wersję w `desktop/package.json`, scal zmianę i dodaj tag z tym samym numerem, np. `v1.0.1`. Paczki trafią do szkicu wydania.
